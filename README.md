@@ -9,18 +9,35 @@ conda create -n gush3r python=3.10 -y
 conda activate gush3r
 ```
 
-Install PyTorch for your CUDA version. For example:
+Install PyTorch for your CUDA version. On machines with CUDA 12.x, use the CUDA 12.1 wheels:
 
 ```bash
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+pip install torch==2.2.0 torchvision==0.17.0 --index-url https://download.pytorch.org/whl/cu121
 ```
 
-Install Python dependencies and the Gaussian rasterizer:
+If you previously created the environment with the wrong CUDA wheel, recreate it:
+
+```bash
+conda deactivate
+conda env remove -n gush3r
+conda create -n gush3r python=3.10 -y
+conda activate gush3r
+```
+
+Install Python dependencies. `requirements.txt` includes PyTorch/CUDA-matched packages such as `torch_scatter` and `gsplat`, and assumes PyTorch 2.2.0 + CUDA 12.1 has already been installed:
 
 ```bash
 pip install -r requirements.txt
-pip install git+https://github.com/ashawkey/diff-gaussian-rasterization.git
 ```
+
+Install PyTorch3D and the Gaussian rasterizer:
+
+```bash
+pip install --no-build-isolation git+https://github.com/facebookresearch/pytorch3d.git@2d4d345b6fd2720580bff5f63dcbd3b230b43996
+pip install --no-build-isolation git+https://github.com/ashawkey/diff-gaussian-rasterization.git
+```
+
+`--no-build-isolation` is needed because these setup scripts import the already-installed PyTorch package while compiling CUDA extensions.
 
 If OpenCV causes GUI-related issues on a headless machine, use:
 
@@ -144,4 +161,3 @@ Common options:
 - `--bg_mask_threshold`: human-mask threshold used when filtering background Gaussians
 - `--bg_voxel_size`: voxel size for background Gaussian merging
 - `--use_ttt3r`: enable TTT3R recurrent update
-
