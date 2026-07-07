@@ -1,50 +1,43 @@
-# GUSH3R 🍬
+# GUSH3R: Everyone Everywhere All at Once as Gaussians
+
+<a href="https://abkeito.github.io/gush3r-page"><img src="https://img.shields.io/badge/Project_Page-green" alt="Project Page"></a>
+[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=b31b1b)](https://arxiv.org/pdf/2607.05243)
+[![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-blue)](https://huggingface.co/abkeito/GUSH3R)
+
+Keito Abe, [Kaede Shiohara](https://mapooon.github.io/)\*, [Takashi Otonari](https://otonari726.github.io/), 
+[Toshihiko Yamasaki](https://www.ee.t.u-tokyo.ac.jp/en/staff/yamasaki-toshihiko/) <br />
+The University of Tokyo. \*Project Lead.
+
+## Overview
+<p align="center">
+<img src="assets/teaser.png" width="100%" height="auto" class="center">
+
+Reconstructing dynamic human-scene environments from monocular videos is a challenging problem that requires jointly modeling scene geometry, camera motion, and non-rigid human dynamics while enabling photorealistic rendering. Recent feed-forward methods can efficiently predict geometry, but they are often limited to non-photorealistic representations such as point clouds and meshes, or they fail to handle non-rigid objects, particularly dynamic humans. To fill this gap, we present GUSH3R (Gaussian-Unified Scene Human 3D Reconstruction), a feed-forward framework for online dynamic human-scene reconstruction. From a monocular human-scene video, our method reconstructs dynamic humans (everyone) and static scenes (everywhere) in a single forward pass (all at once) as 3D Gaussian Splatting (3DGS) primitives (as gaussians), which are geometrically consistent and capable of novel view synthesis. Experiments on monocular human-scene datasets demonstrate that our approach achieves competitive novel view synthesis quality while significantly improving inference efficiency compared to optimization-based methods.
 
 ## Environment Setup
 
-Create a conda environment. Python 3.10 is recommended.
+### 1. Clone GUSH3R.
+```bash
+git clone https://github.com/abkeito/GUSH3R.git
+cd GUSH3R
+```
+
+### 2. Create the environment, here we show an example using conda. Python 3.10 is recommended.
 
 ```bash
 conda create -n gush3r python=3.10 -y
 conda activate gush3r
-```
-
-Install PyTorch for your CUDA version. On machines with CUDA 12.x, use the CUDA 12.1 wheels:
-
-```bash
 pip install torch==2.2.0 torchvision==0.17.0 --index-url https://download.pytorch.org/whl/cu121
-```
-
-If you previously created the environment with the wrong CUDA wheel, recreate it:
-
-```bash
-conda deactivate
-conda env remove -n gush3r
-conda create -n gush3r python=3.10 -y
-conda activate gush3r
-```
-
-Install Python dependencies. `requirements.txt` includes PyTorch/CUDA-matched packages such as `torch_scatter` and `gsplat`, and assumes PyTorch 2.2.0 + CUDA 12.1 has already been installed:
-
-```bash
 pip install -r requirements.txt
 ```
 
-Install PyTorch3D and the Gaussian rasterizer:
+### 3. Install PyTorch3D and the Gaussian rasterizer:
 
 ```bash
 pip install --no-build-isolation git+https://github.com/facebookresearch/pytorch3d.git@2d4d345b6fd2720580bff5f63dcbd3b230b43996
 pip install --no-build-isolation git+https://github.com/ashawkey/diff-gaussian-rasterization.git
 ```
 
-`--no-build-isolation` is needed because these setup scripts import the already-installed PyTorch package while compiling CUDA extensions.
-
-If OpenCV causes GUI-related issues on a headless machine, use:
-
-```bash
-pip uninstall opencv-python -y
-pip install opencv-python-headless
-```
 
 ## Required Weights and Assets
 
@@ -62,7 +55,7 @@ For example, if the checkpoint is hosted on Hugging Face:
 
 ```bash
 mkdir -p checkpoints
-huggingface-cli download <YOUR_ORG_OR_USER>/GUSH3R gush3r.pth --local-dir checkpoints
+hf download abkeito/GUSH3R checkpoints/gush3r.pth --local-dir .
 ```
 
 The `gush3r.pth` checkpoint should contain:
@@ -73,7 +66,8 @@ The `gush3r.pth` checkpoint should contain:
 
 ### 2. Body Model Files
 
-SMPL and SMPL-X model files require accepting their official licenses, so they are not included in this repository. You can use the helper script below after registering on the official sites:
+SMPL and SMPL-X model files require accepting their official licenses, so they are not included in this repository. 
+You can use the helper script below after registering on the official sites:
 
 - SMPL: https://smpl.is.tue.mpg.de/
 - SMPL-X: https://smpl-x.is.tue.mpg.de/
@@ -161,3 +155,20 @@ Common options:
 - `--bg_mask_threshold`: human-mask threshold used when filtering background Gaussians
 - `--bg_voxel_size`: voxel size for background Gaussian merging
 - `--use_ttt3r`: enable TTT3R recurrent update
+
+## Citation
+
+```
+@article{abe2026gush3r,
+  title   = {GUSH3R: Everyone Everywhere All at Once as Gaussians},
+  author  = {Abe, Keito and Shiohara, Kaede and Otonari, Takashi and Yamasaki, Toshihiko},
+  journal = {arXiv preprint arXiv:2607.05243},
+  year    = {2026}
+}
+```
+
+## Acknowledgements
+
+We thank all authors behind these projects and repositories for their excellent work: [Human3R] (https://arxiv.org/abs/2510.06219), [CUT3R] (https://arxiv.org/abs/2501.12387), [AnySplat](https://arxiv.org/abs/2505.23716), [BEDLAM] (https://arxiv.org/abs/2306.16940), 
+
+The code in the `src/` is adopted from [Human3R](https://github.com/fanegg/Human3R), which is distributed under the [MIT License](https://github.com/fanegg/Human3R/blob/master/LICENSE).

@@ -172,6 +172,8 @@ def inference_recurrent_lighter(
     is_naive=False,
     use_ttt3r=False,
     save_all_bg_gaussians=False,
+    output_callback=None,
+    keep_outputs=True,
 ):
     if verbose:
         print(f">> Inference with model on {len(groups)} image/raymaps")
@@ -188,6 +190,8 @@ def inference_recurrent_lighter(
                 ret_state=True,
                 use_ttt3r=use_ttt3r,
                 save_all_bg_gaussians=save_all_bg_gaussians,
+                output_callback=output_callback,
+                keep_outputs=keep_outputs,
             )
         res = dict(views=batch, pred=preds)
     return res, state_args

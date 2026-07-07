@@ -1925,6 +1925,8 @@ class ARCroco3DStereo(CroCoNet):
         ret_state=False,
         use_ttt3r=False,
         save_all_bg_gaussians=False,
+        output_callback=None,
+        keep_outputs=True,
     ):
         ress = []
         all_state_args = []
@@ -2410,8 +2412,11 @@ class ARCroco3DStereo(CroCoNet):
 
             if self.msk_head_flag:
                 res['msk'] = msks
-            res_cpu = to_cpu({**res, 'smpl_scores': scores})
-            ress.append(res_cpu)
+            if output_callback is not None:
+                output_callback(i, res, view)
+            if keep_outputs:
+                res_cpu = to_cpu({**res, 'smpl_scores': scores})
+                ress.append(res_cpu)
             # ress.append(res)
 
             # updating the state and memory
