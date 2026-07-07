@@ -169,6 +169,6 @@ Common options:
 
 ## Acknowledgements
 
-We thank all authors behind these projects and repositories for their excellent work: [Human3R] (https://arxiv.org/abs/2510.06219), [CUT3R] (https://arxiv.org/abs/2501.12387), [AnySplat](https://arxiv.org/abs/2505.23716), [BEDLAM] (https://arxiv.org/abs/2306.16940), 
+We thank all authors behind these projects and repositories for their excellent work: [Human3R](https://arxiv.org/abs/2510.06219), [CUT3R](https://arxiv.org/abs/2501.12387), [AnySplat](https://arxiv.org/abs/2505.23716), [BEDLAM](https://arxiv.org/abs/2306.16940), 
 
 The code in the `src/` is adopted from [Human3R](https://github.com/fanegg/Human3R), which is distributed under the [MIT License](https://github.com/fanegg/Human3R/blob/master/LICENSE).
