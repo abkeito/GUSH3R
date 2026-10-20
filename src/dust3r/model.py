@@ -1990,7 +1990,11 @@ class ARCroco3DStereo(CroCoNet):
                 mean = torch.tensor([0.485, 0.456, 0.406], device=device)[None, :, None, None]
                 std = torch.tensor([0.229, 0.224, 0.225], device=device)[None, :, None, None]
                 selected_imgs_mhmr = (selected_imgs_mhmr * 0.5 + 0.5 - mean) / std
-                mhmr_img_out = [self.backbone(selected_imgs_mhmr)] # image[bs, 3, h, w] -> image feature [bs, h_patches*w_patches, D]
+                mhmr_last, dino_detail_i = self.backbone(
+                    selected_imgs_mhmr,
+                    intermediate_layers=(4, 11, 17, 23),
+                )
+                mhmr_img_out = [mhmr_last] # image[bs, 3, h, w] -> image feature [bs, h_patches*w_patches, D]
             feat_mhmr_i = mhmr_img_out[-1]
 
             # MHMR smpl tokenizer
@@ -2223,6 +2227,13 @@ class ARCroco3DStereo(CroCoNet):
                 image_token_i = head_input[-1][:, 1:]
                 image_token_i = image_token_i.repeat_interleave(n_humans_i, dim=0)
 
+                dino_features_i = [
+                    self.human_gs_head._align_dino_tokens(
+                        feature, view["img"], patch_size
+                    ).repeat_interleave(n_humans_i, dim=0)
+                    for feature in dino_detail_i
+                ]
+
                 smpl_rotmat = res["smpl_rotmat"]
                 smpl_rotvec = roma.rotmat_to_rotvec(smpl_rotmat)
 
@@ -2302,6 +2313,9 @@ class ARCroco3DStereo(CroCoNet):
                             else None
                         ),
                         render=not skip_render_outputs,
+                        dino_features=[
+                            feature[valid_human_mask] for feature in dino_features_i
+                        ]
                     )
 
                     if human_memory_i is not None:

@@ -20,7 +20,7 @@ class CrossAttentionBlock(nn.Module):
             nn.Dropout(dropout)
         )
 
-    def forward(self, q, kv):
+    def forward(self, q, kv, value=None):
         # 1. Self-Attention: クエリ点同士と human_token で全体像を共有
         q_norm = self.norm1(q)
         attn_out, _ = self.self_attn(q_norm, q_norm, q_norm, need_weights=False)
@@ -29,7 +29,8 @@ class CrossAttentionBlock(nn.Module):
         # 2. Cross-Attention: 画像特徴量 (kv) から色やテクスチャを抽出
         q_norm2 = self.norm2(q)
         kv_norm = self.norm3(kv)
-        attn_out, _ = self.cross_attn(query=q_norm2, key=kv_norm, value=kv_norm, need_weights=False)
+        value_norm = kv_norm if value is None else self.norm3(value)
+        attn_out, _ = self.cross_attn(query=q_norm2, key=kv_norm, value=value_norm, need_weights=False)
         q = q + attn_out
 
         # 3. FFN: 抽出した特徴を各点で非線形変換して定着
@@ -46,10 +47,14 @@ class HumanTransformer(nn.Module):
         self.norm_out = nn.LayerNorm(hidden_dim)
         self.use_checkpoint = use_checkpoint
 
-    def forward(self, q, kv):
+    def forward(self, q, kv, value=None):
         for layer in self.layers:
             if self.training and self.use_checkpoint and torch.is_grad_enabled():
-                q = checkpoint(layer, q, kv, use_reentrant=False)
+                if value is None:
+                    q = checkpoint(layer, q, kv, use_reentrant=False)
+                else:
+                    q = checkpoint(layer, q, kv, value, use_reentrant=False)
             else:
-                q = layer(q, kv)
+                q = layer(q, kv, value)
+
         return self.norm_out(q)

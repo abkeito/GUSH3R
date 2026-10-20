@@ -90,6 +90,15 @@ class HumanGSHead(nn.Module):
             nn.ReLU(inplace=True),
         )
         self.raw_image_proj = nn.Linear(self.raw_feature_dim, self.image_token_dim)
+
+        self.dino_feature_dim = 1024
+        self.dino_input_resolution = int(getattr(cfg, "mhmr_img_res", 896))
+        self.dino_layers = (4, 11, 17, 23)
+
+        self.dino_fusion_norm = nn.LayerNorm(4096)
+        self.dino_fusion_proj = nn.Linear(4096, self.hidden_dim)
+        self.value_fusion_proj = nn.Linear(self.hidden_dim * 2, self.hidden_dim)
+
         self.human_gs_transformer_type = getattr(
             cfg, "human_gs_transformer_type", "cross_attention"
         ) if cfg is not None else "cross_attention"
@@ -201,6 +210,58 @@ class HumanGSHead(nn.Module):
         raw_feat = self.raw_image_proj(raw_feat)
         return image_tokens + raw_feat
 
+    def _align_dino_tokens(self, dino_tokens, raw_image, patch_size):
+        """Sample padded-square DINO tokens at the corresponding CUT3R patch centers."""
+        grid_h, grid_w = self._get_patch_grid_shape(raw_image, patch_size)
+        batch, num_tokens, channels = dino_tokens.shape
+        dino_grid = int(round(num_tokens ** 0.5))
+        if dino_grid * dino_grid != num_tokens:
+            raise ValueError(f"DINO token count must be square, got {num_tokens}")
+        if channels != self.dino_feature_dim:
+            raise ValueError(f"Expected DINO dim {self.dino_feature_dim}, got {channels}")
+
+        raw_h, raw_w = raw_image.shape[-2:]
+        target = self.dino_input_resolution
+        scale = min(target / raw_h, target / raw_w)
+        resized_h, resized_w = int(raw_h * scale), int(raw_w * scale)
+        pad_top = (target - resized_h) // 2
+        pad_left = (target - resized_w) // 2
+
+        # CUT3R token centers in raw-image coordinates, mapped through the exact
+        # resize+pad transform used by pad_image. grid_sample(align_corners=False)
+        # then maps those padded pixel coordinates onto DINO patch centers.
+        ys = (torch.arange(grid_h, device=dino_tokens.device, dtype=torch.float32) + 0.5)
+        xs = (torch.arange(grid_w, device=dino_tokens.device, dtype=torch.float32) + 0.5)
+        ys = ys * (raw_h / grid_h) * (resized_h / raw_h) + pad_top
+        xs = xs * (raw_w / grid_w) * (resized_w / raw_w) + pad_left
+        ys = 2.0 * ys / target - 1.0
+        xs = 2.0 * xs / target - 1.0
+        yy, xx = torch.meshgrid(ys, xs, indexing="ij")
+        sample_grid = torch.stack((xx, yy), dim=-1).unsqueeze(0).expand(batch, -1, -1, -1)
+
+        feature_map = dino_tokens.transpose(1, 2).reshape(
+            batch, channels, dino_grid, dino_grid
+        )
+        aligned = F.grid_sample(
+            feature_map.float(), sample_grid, mode="bilinear",
+            padding_mode="zeros", align_corners=False,
+        ).to(dtype=dino_tokens.dtype)
+        return aligned.flatten(2).transpose(1, 2)
+
+    def _make_dino_value(self, key, dino_features, raw_image, patch_size):
+        if dino_features is None or len(dino_features) != len(self.dino_layers):
+            raise ValueError(
+                f"Expected {len(self.dino_layers)} DINO layers, got "
+                f"{None if dino_features is None else len(dino_features)}"
+            )
+        aligned = [
+            feature if feature.shape[1] == key.shape[1]
+            else self._align_dino_tokens(feature, raw_image, patch_size)
+            for feature in dino_features
+        ]
+        dino = self.dino_fusion_proj(self.dino_fusion_norm(torch.cat(aligned, dim=-1)))
+        return self.value_fusion_proj(torch.cat((key, dino), dim=-1))
+
     def forward(
         self,
         smpl_query,
@@ -217,6 +278,7 @@ class HumanGSHead(nn.Module):
         patch_size=None,
         human_memory=None,
         render=True,
+        dino_features=None,
     ):
         """
         SMPLクエリとSMPLパラメータからそのポーズでのガウシアンを生成する。
@@ -317,8 +379,11 @@ class HumanGSHead(nn.Module):
                 patch_size=patch_size,
             )
             kv = self.proj_image(image_tokens) # [B*H, H'*W', hidden_dim]
+            value = self._make_dino_value(
+                kv, dino_features, raw_image, patch_size
+            ) # [B*H, H'*W', hidden_dim]
         # print("shape after projection", q_human.shape, q_query.shape, kv.shape)
-        transformer_out = self.human_transformer(q, kv) # [B*H, 1+num_groups, hidden_dim]
+        transformer_out = self.human_transformer(q, kv, value) # [B*H, 1+num_groups, hidden_dim]
 
         # 取り出しも変わる
         query_start = 1 if self.use_human_token else 0

@@ -13,15 +13,15 @@ class Dinov2Backbone(nn.Module):
         self.patch_size = self.encoder.patch_size
         self.embed_dim = self.encoder.embed_dim
 
-    def forward(self, x):
-        """
-        Encode a RGB image using a ViT-backbone
-        Args:
-            - x: torch.Tensor of shape [bs,3,w,h]
-        Return:
-            - y: torch.Tensor of shape [bs,k,d] - image in patchified mode
-        """
-        assert len(x.shape) == 4
-        y = self.encoder.get_intermediate_layers(x)[0] # ViT-L+896x896: [bs,4096,1024] - [bs,nb_patches,emb]
-        return y
+    def forward(self, x, intermediate_layers=None):
+        assert x.ndim == 4
+
+        if intermediate_layers is None:
+            return self.encoder.get_intermediate_layers(x)[0]
+
+        layers = tuple(intermediate_layers)
+        features = self.encoder.get_intermediate_layers(
+            x, n=list(layers)
+        )
+        return features[-1], features
 
