@@ -18,6 +18,7 @@ Reconstructing dynamic human-scene environments from monocular videos is a chall
 
 - 2026-06-09: Released the inference code and checkpoint.
 - 2026-10-20: Updated the model architecture and checkpoint to the final version.
+- 2026-12-02: Released [image quality evaluation code](#image-quality-evaluation) for NeuMan, EMDB, BEDLAM, and Multi-Ego.
 
 ## Environment Setup
 
@@ -160,6 +161,25 @@ Common options:
 - `--bg_mask_threshold`: human-mask threshold used when filtering background Gaussians
 - `--bg_voxel_size`: voxel size for background Gaussian merging
 - `--use_ttt3r`: enable TTT3R recurrent update
+
+## Image quality evaluation
+
+Evaluate GUSH3R image quality on NeuMan, EMDB, BEDLAM, and Multi-Ego using PSNR, SSIM, and LPIPS.
+
+In the inference environment, install the additional evaluation dependencies:
+
+```bash
+pip install lpips==0.1.4 scikit-image==0.25.2 PyYAML
+```
+
+Run from the repository root with the path to each dataset. The commands use `checkpoints/gush3r.pth` by default. Use `--checkpoint PATH` to select another checkpoint.
+
+```bash
+python evaluation/neuman/eval.py --data-root /path/to/NeuMan
+python evaluation/emdb/eval.py --data-root /path/to/EMDB
+python evaluation/bedlam/eval.py --data-root /path/to/BEDLAM
+python evaluation/multiego/eval.py --data-root /path/to/MultiEgo
+```
 
 ## Citation
 

@@ -1,0 +1,102 @@
+# Frame numbers are zero-based video indices.
+splits:
+  - scene: presentation
+    input_frames: [129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]
+    target_frames: [129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]
+    input_camera: 2
+    target_camera: 1
+  - scene: presentation
+    input_frames: [193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223]
+    target_frames: [193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223]
+    input_camera: 2
+    target_camera: 1
+  - scene: presentation
+    input_frames: [257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287]
+    target_frames: [257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287]
+    input_camera: 2
+    target_camera: 1
+  - scene: presentation
+    input_frames: [353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 379, 381, 383]
+    target_frames: [353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 379, 381, 383]
+    input_camera: 2
+    target_camera: 1
+  - scene: presentation
+    input_frames: [129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]
+    target_frames: [129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]
+    input_camera: 2
+    target_camera: 5
+  - scene: presentation
+    input_frames: [193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223]
+    target_frames: [193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223]
+    input_camera: 2
+    target_camera: 5
+  - scene: presentation
+    input_frames: [257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287]
+    target_frames: [257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287]
+    input_camera: 2
+    target_camera: 5
+  - scene: presentation
+    input_frames: [353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 379, 381, 383]
+    target_frames: [353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 379, 381, 383]
+    input_camera: 2
+    target_camera: 5
+  - scene: presentation
+    input_frames: [129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]
+    target_frames: [129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]
+    input_camera: 4
+    target_camera: 1
+  - scene: presentation
+    input_frames: [193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223]
+    target_frames: [193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223]
+    input_camera: 4
+    target_camera: 1
+  - scene: presentation
+    input_frames: [257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287]
+    target_frames: [257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287]
+    input_camera: 4
+    target_camera: 1
+  - scene: presentation
+    input_frames: [353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 379, 381, 383]
+    target_frames: [353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 379, 381, 383]
+    input_camera: 4
+    target_camera: 1
+  - scene: presentation
+    input_frames: [129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]
+    target_frames: [129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]
+    input_camera: 4
+    target_camera: 2
+  - scene: presentation
+    input_frames: [193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223]
+    target_frames: [193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223]
+    input_camera: 4
+    target_camera: 2
+  - scene: presentation
+    input_frames: [257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287]
+    target_frames: [257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287]
+    input_camera: 4
+    target_camera: 2
+  - scene: presentation
+    input_frames: [353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 379, 381, 383]
+    target_frames: [353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 379, 381, 383]
+    input_camera: 4
+    target_camera: 2
+  - scene: presentation
+    input_frames: [129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]
+    target_frames: [129, 131, 133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159]
+    input_camera: 4
+    target_camera: 5
+  - scene: presentation
+    input_frames: [193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223]
+    target_frames: [193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219, 221, 223]
+    input_camera: 4
+    target_camera: 5
+  - scene: presentation
+    input_frames: [257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287]
+    target_frames: [257, 259, 261, 263, 265, 267, 269, 271, 273, 275, 277, 279, 281, 283, 285, 287]
+    input_camera: 4
+    target_camera: 5
+  - scene: presentation
+    input_frames: [353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 379, 381, 383]
+    target_frames: [353, 355, 357, 359, 361, 363, 365, 367, 369, 371, 373, 375, 377, 379, 381, 383]
+    input_camera: 4
+    target_camera: 5

@@ -20,7 +20,7 @@ from add_ckpt_path import add_path_to_dust3r
 from diff_gaussian_rasterization import GaussianRasterizationSettings, GaussianRasterizer
 
 
-CHECKPOINT = "checkpoints/gush3r.pth"
+CHECKPOINT = os.environ.get("GUSH3R_CHECKPOINT", "checkpoints/gush3r.pth")
 
 
 def parse_args():
@@ -241,7 +241,7 @@ def projection_matrix(znear, zfar, fov_x, fov_y, device):
     return P
 
 
-def render_frame(tensors, K, R, t, image_hw, device):
+def render_frame(tensors, K, R, t, image_hw, device, *, black_background=False, return_alpha=False):
     height, width = image_hw
     xyz, scale, rot, opac, shs = tensors
     K = torch.as_tensor(K, device=device, dtype=torch.float32)
@@ -265,7 +265,7 @@ def render_frame(tensors, K, R, t, image_hw, device):
         image_width=width,
         tanfovx=math.tan(fov_x * 0.5),
         tanfovy=math.tan(fov_y * 0.5),
-        bg=torch.tensor([1.0, 1.0, 1.0], device=device),
+        bg=torch.full((3,), 0.0 if black_background else 1.0, device=device),
         scale_modifier=1.0,
         viewmatrix=view,
         projmatrix=full_proj,
@@ -274,7 +274,7 @@ def render_frame(tensors, K, R, t, image_hw, device):
         prefiltered=False,
         debug=False,
     )
-    image, _, _, _ = GaussianRasterizer(settings)(
+    image, _, _, alpha = GaussianRasterizer(settings)(
         means3D=xyz.to(device).float().contiguous(),
         means2D=torch.zeros_like(xyz, device=device, requires_grad=True).float().contiguous(),
         shs=shs.to(device).float().contiguous(),
@@ -284,7 +284,10 @@ def render_frame(tensors, K, R, t, image_hw, device):
         rotations=rot.to(device).float().contiguous(),
         cov3D_precomp=None,
     )
-    return np.clip(image.permute(1, 2, 0).detach().cpu().numpy(), 0.0, 1.0)
+    rgb = np.clip(image.permute(1, 2, 0).detach().cpu().numpy(), 0.0, 1.0)
+    if return_alpha:
+        return rgb, alpha.detach().float().squeeze().cpu().numpy()
+    return rgb
 
 
 def render_video(state, output_dir, fps, device):

@@ -1,0 +1,74 @@
+# Frame numbers are original PNG filename IDs. Person IDs refer to the per-frame BEDLAM masks.
+splits:
+  - scene: 20221018_3_250_batch01hand_orbit_archVizUI3_time15
+    sequence: seq_000187
+    input_frames: [10, 20, 30, 40, 50, 60, 70, 80]
+    target_frames: [15, 25, 35, 45, 55, 65, 75]
+    valid_people:
+      15: [0, 1, 2]
+      25: [0, 1, 2]
+      35: [0, 1, 2]
+      45: [0, 1, 2]
+      55: [0, 1, 2]
+      65: [0, 1, 2]
+      75: [0, 1, 2]
+  - scene: 20221018_3_250_batch01hand_orbit_archVizUI3_time15
+    sequence: seq_000092
+    input_frames: [10, 20, 30, 40, 50, 60, 70, 80]
+    target_frames: [15, 25, 35, 45, 55, 65, 75]
+    valid_people:
+      15: [0, 1, 2]
+      25: [0, 1, 2]
+      35: [0, 1, 2]
+      45: [0, 1, 2]
+      55: [0, 1, 2]
+      65: [0, 1, 2]
+      75: [0, 1, 2]
+  - scene: 20221018_3_250_batch01hand_orbit_archVizUI3_time15
+    sequence: seq_000214
+    input_frames: [10, 20, 30, 40, 50, 60, 70, 80]
+    target_frames: [15, 25, 35, 45, 55, 65, 75]
+    valid_people:
+      15: [0, 1, 2]
+      25: [0, 1, 2]
+      35: [0, 1, 2]
+      45: [0, 1, 2]
+      55: [0, 1, 2]
+      65: [0, 1, 2]
+      75: [0, 1, 2]
+  - scene: 20221019_3-8_250_highbmihand_orbit_stadium
+    sequence: seq_000110
+    input_frames: [10, 20, 30, 40, 50, 60, 70, 80]
+    target_frames: [15, 25, 35, 45, 55, 65, 75]
+    valid_people:
+      15: [0, 1, 2, 3]
+      25: [0, 1, 2, 3]
+      35: [0, 1, 2, 3]
+      45: [0, 1, 2, 3]
+      55: [0, 1, 2, 3]
+      65: [0, 1, 2, 3]
+      75: [0, 1, 2, 3]
+  - scene: 20221019_3-8_250_highbmihand_orbit_stadium
+    sequence: seq_000048
+    input_frames: [10, 20, 30, 40, 50, 60, 70, 80]
+    target_frames: [15, 25, 35, 45, 55, 65, 75]
+    valid_people:
+      15: [0, 2, 3, 4]
+      25: [0, 2, 3, 4]
+      35: [0, 2, 3, 4, 1]
+      45: [0, 2, 3, 4, 1]
+      55: [0, 2, 3, 4, 1]
+      65: [0, 2, 3, 4, 1]
+      75: [0, 2, 3, 1]
+  - scene: 20221019_3-8_250_highbmihand_orbit_stadium
+    sequence: seq_000034
+    input_frames: [10, 20, 30, 40, 50, 60, 70, 80]
+    target_frames: [15, 25, 35, 45, 55, 65, 75]
+    valid_people:
+      15: [0, 1, 2, 3, 4, 5, 6]
+      25: [0, 1, 2, 3, 4, 5, 6]
+      35: [0, 1, 2, 3, 4, 5, 6]
+      45: [0, 1, 2, 3, 4, 5, 6]
+      55: [0, 1, 2, 3, 4, 5, 6]
+      65: [0, 1, 2, 3, 4, 5, 6]
+      75: [0, 1, 2, 3, 4, 5, 6]
